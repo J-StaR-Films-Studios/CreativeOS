@@ -10,7 +10,7 @@ from rich import box
 
 from ..console import console
 from ..config import DOWNLOADS_PATH
-from ..file_utils import format_path
+from ..file_utils import format_path, open_folder
 
 DOWNLOADS_MAPPING = {
     "_Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".tiff", ".bmp"],
@@ -106,4 +106,4 @@ def cmd_clean(args: argparse.Namespace) -> None:
     else:
         console.print("[info]No files needed moving.[/info]")
 
-    os.startfile(target_path)
+    open_folder(target_path)

@@ -57,6 +57,55 @@ python install_cos.py
 
 The installer creates an isolated `.cos-venv`, installs the CLI from this checkout, and offers to run setup. It asks before adding `00_System/Bin` to your user PATH. Open a new PowerShell, cmd, or Git Bash terminal after accepting the PATH change, then run `cos --help` and `cos config validate`. If you decline, run `00_System/Bin/cos.bat` from PowerShell or cmd, or `00_System/Bin/cos` from Git Bash. The repository contains example configuration files, so the installer offers setup even if configuration files already exist; it backs them up before opening the wizard. When re-running setup, the wizard pre-fills current paths and categories and keeps settings it does not ask about. It does not overwrite configuration unless you confirm setup in the wizard.
 
+### Linux CLI installation
+
+Use a source checkout so the CLI can find its configuration and templates. The
+Windows installer is not required on Linux.
+
+```bash
+git clone https://github.com/J-StaR-Films-Studios/CreativeOS.git
+cd CreativeOS
+python3 -m venv .cos-venv
+.cos-venv/bin/python -m pip install -e .
+.cos-venv/bin/cos setup
+.cos-venv/bin/cos config validate
+```
+
+Python 3.10 or later is required. If environment creation fails because
+`ensurepip` is missing, install your distribution's Python venv package, or use
+an existing [uv installation](https://docs.astral.sh/uv/):
+
+```bash
+uv venv .cos-venv
+uv pip install --python .cos-venv/bin/python -e .
+```
+
+If a failed attempt left a partial `.cos-venv`, inspect it before reusing or
+removing it. Do not overwrite another environment to retry installation.
+
+The repository includes example Windows paths. Run `cos setup` through the
+virtual environment to confirm this machine's paths before using file commands.
+Back up existing `00_System/Config/config.json` and `categories.json` before
+reconfiguring an installation. Configuration stays in this checkout, not in the
+current working directory. Keep absolute paths specific to each machine.
+
+Activate with `source .cos-venv/bin/activate` to use bare `cos`, or invoke the
+virtual environment's launcher by absolute path from any directory. No global
+PATH change is required. `cos config edit` uses `$EDITOR`, then `$VISUAL`, then
+`vi` on Unix. Editor arguments such as `EDITOR='code --wait'` are supported.
+
+Folder-opening CLI commands use `xdg-open` on Linux, `open` on macOS, and the
+Windows file manager on Windows. On a headless Linux machine they print the
+folder path instead. A missing or failing desktop opener produces a warning and
+does not turn a completed copy or move into a reported failure. Storage discovery
+also supports Python 3.10 and 3.11 without requiring `Path.is_junction`, which
+was added in Python 3.12.
+
+Windows Task Scheduler integration, Windows cleanup tools, and Windows desktop
+shortcuts remain Windows-only. This CLI setup does not install or verify the GUI
+or standalone app. A local shuttle directory is not cross-machine sync or a
+backup. Confirm both endpoints before transferring project data.
+
 ### Manual Configuration
 
 Copy the configuration template and customize paths:

@@ -12,6 +12,7 @@ import os
 import json
 import argparse
 import subprocess
+import shlex
 import logging
 from pathlib import Path
 from typing import Any, List
@@ -142,16 +143,20 @@ def cmd_config_edit(args: argparse.Namespace) -> None:
         return
     
     # Determine editor
-    editor = os.environ.get("EDITOR") or os.environ.get("VISUAL") or "notepad"
+    editor = os.environ.get("EDITOR") or os.environ.get("VISUAL") or (
+        "notepad" if os.name == "nt" else "vi"
+    )
     
     console.print(f"[dim]Opening config in {editor}...[/dim]")
     logger.info(f"Opening config in editor: {editor}")
     
     try:
-        subprocess.run([editor, str(config_path)])
+        # Preserve Windows executable paths; Unix EDITOR commonly includes flags.
+        command = [editor] if os.name == "nt" else shlex.split(editor)
+        subprocess.run([*command, str(config_path)], check=True)
     except FileNotFoundError:
         console.print(f"[error]❌ Editor '{editor}' not found. Set EDITOR environment variable.[/error]")
-    except subprocess.SubprocessError as e:
+    except (ValueError, subprocess.SubprocessError) as e:
         logger.error(f"Failed to open editor: {e}")
         console.print(f"[error]❌ Failed to open editor: {e}[/error]")
 

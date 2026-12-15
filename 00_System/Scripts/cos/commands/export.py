@@ -6,7 +6,7 @@ from typing import Any
 
 from ..config import EXPORTS_PATH
 from ..console import console
-from ..file_utils import find_meta_in_cwd, format_path, get_export_month_path
+from ..file_utils import find_meta_in_cwd, format_path, get_export_month_path, open_folder
 from ..security import validate_path_component
 from ..storage import _created_date
 
@@ -117,8 +117,8 @@ def cmd_export(args: argparse.Namespace) -> None:
             (export_dir / s).mkdir(parents=True, exist_ok=True)
 
         console.print(f"📂 Opening Project Export: {format_path(str(export_dir))}")
-        os.startfile(str(export_dir))
+        open_folder(str(export_dir))
     else:
         month_path = get_export_month_path()
         console.print(f"📂 Opening Month Export: {format_path(month_path)}")
-        os.startfile(month_path)
+        open_folder(month_path)

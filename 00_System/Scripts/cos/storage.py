@@ -11,6 +11,7 @@ from typing import Any, Iterable
 
 from .config import EXCLUDED_DIRS, PROJECTS_PATH, STORAGE_INDEX_PATH, _load_config
 from .file_utils import robust_rmtree
+from .system_storage import _is_junction
 
 INDEX_VERSION = 1
 REMINDER_INTERVAL_DAYS = 7
@@ -97,7 +98,7 @@ def format_bytes(size: int) -> str:
 
 def _is_link_or_junction(path: Path) -> bool:
     """Detect symlinks *and* NTFS junctions (which is_symlink misses on Windows)."""
-    return path.is_symlink() or path.is_junction()
+    return path.is_symlink() or _is_junction(path)
 
 
 def _safe_stat(path: Path) -> os.stat_result | None:
@@ -163,7 +164,7 @@ def inspect_project(
                             if name in VCS_DIRS:
                                 continue
                             try:
-                                if Path(entry.path).is_junction():
+                                if _is_junction(Path(entry.path)):
                                     continue
                             except Exception:
                                 pass
@@ -641,7 +642,7 @@ def find_project_reclaimable_dirs(
                             if name in VCS_DIRS:
                                 continue
                             try:
-                                if Path(entry.path).is_junction():
+                                if _is_junction(Path(entry.path)):
                                     continue
                             except Exception:
                                 pass

@@ -10,7 +10,7 @@ from rich.prompt import IntPrompt
 
 from ..console import console
 from ..config import PROJECTS_PATH, ARCHIVE_PATH
-from ..file_utils import robust_rmtree, copy_with_progress
+from ..file_utils import robust_rmtree, copy_with_progress, open_folder
 
 def add_parser(subparsers: Any) -> None:
     from ..help_formatter import RichHelpAction
@@ -116,7 +116,7 @@ def cmd_resurrect(args: argparse.Namespace) -> None:
         console.print("removing from archive...")
         if robust_rmtree(selected_path):
             console.print(Panel(f"Project moved to:\n[path]{final_dest}[/path]", title="✨ LIVE!", style="success"))
-            os.startfile(final_dest)
+            open_folder(final_dest)
         else:
              console.print(f"[warning]❌ Could not remove from archive. Copied safely to Active.[/warning]")
     except Exception as e:

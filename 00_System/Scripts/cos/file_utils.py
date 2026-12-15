@@ -3,6 +3,7 @@
 import os
 import sys
 import shutil
+import subprocess
 import statistics
 import datetime
 import urllib.request
@@ -17,6 +18,27 @@ from .config import EXCLUDED_DIRS, PROJECTS_PATH, EXPORTS_PATH
 from .console import console
 
 JSONDict = Dict[str, Any]
+
+
+def open_folder(path: str) -> bool:
+    """Try the desktop file manager without failing an otherwise completed operation."""
+    path = os.path.abspath(path)
+    if sys.platform not in ("win32", "darwin") and not (
+        os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    ):
+        console.print(f"[dim]No desktop session. Folder: {format_path(path)}[/dim]")
+        return False
+
+    try:
+        if sys.platform == "win32":
+            os.startfile(path)
+        else:
+            opener = "open" if sys.platform == "darwin" else "xdg-open"
+            subprocess.run([opener, path], check=True, capture_output=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        console.print(f"[warning]Could not open the file manager. Folder: {format_path(path)}[/warning]")
+        return False
+    return True
 
 def get_date_slug(override_date: Optional[str] = None) -> str:
     """

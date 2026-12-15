@@ -10,7 +10,7 @@ from rich.prompt import Confirm
 
 from ..console import console
 from ..config import PROJECTS_PATH, SHUTTLE_PATH
-from ..file_utils import find_meta_in_cwd, format_path, copy_with_progress
+from ..file_utils import find_meta_in_cwd, format_path, copy_with_progress, open_folder
 
 def add_parser(subparsers: Any) -> None:
     from ..help_formatter import RichHelpAction
@@ -74,7 +74,7 @@ def cmd_travel(args: argparse.Namespace) -> None:
             
         console.print(Panel(f"Project ready for travel!\n{format_path(dest_path)}", title="✅ Launch Successful", style="success"))
         console.print("   [info]Don't forget to Eject safely.[/info]")
-        os.startfile(dest_path)
+        open_folder(dest_path)
         
     except Exception as e:
         console.print(f"[error]❌ Copy failed: {e}[/error]")

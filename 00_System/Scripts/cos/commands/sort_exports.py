@@ -8,7 +8,7 @@ from typing import Any
 
 from ..console import console
 from ..config import EXPORTS_PATH
-from ..file_utils import get_smart_date, format_path
+from ..file_utils import get_smart_date, format_path, open_folder
 
 def add_parser(subparsers: Any) -> None:
     from ..help_formatter import RichHelpAction
@@ -46,7 +46,7 @@ def cmd_sort_exports(args: argparse.Namespace) -> None:
     if not os.path.exists(inbox_path):
         os.makedirs(inbox_path)
         console.print(f"[success]✨ Created Inbox at: {inbox_path}[/success]")
-        os.startfile(inbox_path)
+        open_folder(inbox_path)
         return
         
     console.print(f"🗂️  Sorting Inbox: {format_path(inbox_path)}...")

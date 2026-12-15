@@ -9,6 +9,7 @@ from typing import Any
 
 from ..console import console
 from ..config import PROJECTS_PATH, ROOT_PATH
+from ..file_utils import open_folder
 
 def add_parser(subparsers: Any) -> None:
     from ..help_formatter import RichHelpAction
@@ -73,4 +74,4 @@ def cmd_thumbs(args: argparse.Namespace) -> None:
                                 console.print(f"  -> Mirrored: [cyan]{new_name}[/cyan]")
     
     console.print(f"[success]✨ Gallery Updated. {count} new thumbnails.[/success]")
-    os.startfile(gallery_root)
+    open_folder(gallery_root)
